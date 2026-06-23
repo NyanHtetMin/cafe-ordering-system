@@ -1,0 +1,182 @@
+/*===== GOOGLE FONTS =====*/
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap");
+
+/*===== VARIABLES CSS =====*/
+:root {
+  --header-height: 3rem;
+  --nav-width: 220px;  /* Increased Sidebar width to 220px */
+  --nav-width-collapsed: 68px;  /* Sidebar width when collapsed */
+
+  /*===== Colors =====*/
+  --first-color: #6f4e37; /* Main brown color */
+  --first-color-light: #fff8f0; /* Light cream background */
+  --white-color: #fefaf5; /* Light cream */
+  --accent-color: #523a28; /* Darker brown for hover effects */
+  --text-color: #5c4033; /* Dark brown text color */
+  --highlight-color: #fff8f0; /* Light cream for highlights */
+  
+  /*===== Font and typography =====*/
+  --body-font: 'Nunito', sans-serif;
+  --normal-font-size: 1rem;
+  
+  /*===== z index =====*/
+  --z-fixed: 100;
+}
+
+/*===== BASE =====*/
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  margin: var(--header-height) 0 0 0;
+  padding: 0 1rem;
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  background-color: var(--white-color); /* Light cream background */
+  transition: .5s;
+}
+
+a {
+  text-decoration: none;
+}
+
+/*===== HEADER =====*/
+.header {
+  width: 100%;
+  height: var(--header-height);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background-color: var(--first-color-light);
+  z-index: var(--z-fixed);
+  transition: .5s;
+}
+
+.header__img {
+  display: none; /* Removed image, set display to none */
+}
+
+/*===== NAV =====*/
+.l-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--nav-width);  /* Increased Sidebar width to 220px */
+  height: 100vh;
+  background-color: var(--first-color); /* Dark brown background */
+  padding: .5rem 1rem 0 0;
+  transition: .5s;
+  z-index: var(--z-fixed);
+}
+
+.nav {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.nav__logo, .nav__link {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  column-gap: 1rem;
+  padding: .5rem 0 .5rem 1.5rem;
+}
+
+.nav__logo {
+  margin-bottom: 2rem;
+}
+
+.nav__logo-icon {
+  font-size: 1.25rem;
+  color: var(--highlight-color);
+}
+
+.nav__logo-name {
+  color: var(--highlight-color);
+  font-weight: 700;
+}
+
+.nav__link {
+  position: relative;
+  color: var(--first-color-light); /* Light cream text */
+  margin-bottom: 1.5rem;
+  transition: .3s;
+}
+
+.nav__link:hover {
+  color: var(--highlight-color); /* Dark brown on hover */
+}
+
+.nav__icon {
+  font-size: 1.25rem;
+}
+
+/* Ensure text doesn't overflow and wraps properly */
+.nav__name {
+  white-space: normal; /* Allow text to wrap if it is too long */
+}
+
+/* Add padding to the body when the sidebar is visible */
+.body-pd {
+  padding-left: calc(var(--nav-width) + 1rem); /* Push content to the right */
+}
+
+/* Active links */
+.active {
+  color: var(--highlight-color);
+}
+
+.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 2px;
+  height: 32px;
+  background-color: var(--highlight-color);
+}
+
+/* ===== MEDIA QUERIES ===== */
+@media screen and (max-width: 768px) {
+  .l-navbar {
+    width: var(--nav-width);  /* Sidebar stays visible on mobile */
+    left: 0;
+  }
+
+  .body-pd {
+    padding-left: calc(var(--nav-width) + 1rem);  /* Content padding adjustment for mobile */
+  }
+
+  /* Hide text on mobile */
+  .nav__name {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .l-navbar {
+    left: 0;  /* Sidebar always visible on desktop */
+    width: var(--nav-width);  /* Full sidebar width */
+  }
+
+  .body-pd {
+    padding-left: calc(var(--nav-width) + 1rem); /* Content padding for desktop */
+  }
+
+  .header {
+    padding-left: calc(var(--nav-width) + 1rem); /* Adjust header padding */
+  }
+
+  /* Ensure text is visible on desktop */
+  .nav__name {
+    display: inline-block;  /* Show text along with icons */
+  }
+}
